@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Christmas Wish · 星光圣诞之约</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1833'/%3E%3Cpath d='M16 4.5l2.5 7.9h8.3l-6.7 4.9 2.6 8-6.7-4.9-6.7 4.9 2.6-8-6.7-4.9h8.3z' fill='%23e8c488'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="styles.css?v=22" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D 引擎加载期间的纯 CSS 提示（脚本就绪后自动淡出；引擎起不来时给出可读说明） -->
+  <div id="boot-veil" class="boot-veil" role="status" aria-live="polite">
+    <span class="boot-veil-star" aria-hidden="true">✦</span>
+    <span class="boot-veil-text">星光正在汇聚…</span>
+    <span class="boot-veil-hint">加载比预期久，请刷新页面重试</span>
+  </div>
+  <script>
+    window.setTimeout(function () {
+      if (!document.documentElement.classList.contains('app-ready')) {
+        document.documentElement.classList.add('app-timeout');
+      }
+    }, 12000);
+  </script>
+
+  <!-- Three.js WebGL 电影级画布容器 -->
+  <div id="webgl-container"></div>
+
+  <!-- 开场漫天飞雪汇聚 · 高定棉麻特种纸信封 & 法线级 3D 宝石红烤漆火漆印序幕 -->
+  <div id="intro-gate" class="intro-gate">
+    <div id="intro-envelope" class="intro-envelope forming" role="button" tabindex="0" aria-label="轻触红色烤漆火漆印拆启圣诞信封">
+      <!-- 信封底层皇家绯红织金丝绸内衬与拆封暖金光芒 -->
+      <div class="env-back">
+        <canvas id="env-lining-canvas" class="env-lining-canvas" aria-hidden="true"></canvas>
+        <div class="env-inner-glow"></div>
+      </div>
+
+      <!-- 信封内页深蓝鎏金典藏贺卡（拆封时缓缓抽出） -->
+      <div class="env-letter-card">
+        <div class="env-card-eyebrow">THE CHRISTMAS WISH · <span data-year>2026</span></div>
+        <div class="env-card-title">星光圣诞之约</div>
+        <div class="env-card-sub">May starlight &amp; snow carry this wish to you</div>
+      </div>
+
+      <!-- 350g 棉麻洒金特种纸折袋 + 压凹盲印与 24K 烫金边框 -->
+      <canvas id="env-pocket-canvas" class="env-pocket-canvas" aria-hidden="true"></canvas>
+      <div class="env-foil-shimmer" aria-hidden="true"></div>
+
+      <!-- 右下角铜版压印复古邮戳与左下角活字压凹收件人题字 -->
+      <div class="env-postmark" aria-hidden="true">
+        <div class="postmark-circle">
+          <span>STARLIGHT</span>
+          <strong>25 DEC</strong>
+          <span data-year>2026</span>
+        </div>
+        <svg class="postmark-waves" viewBox="0 0 46 24">
+          <path d="M2,5 Q9,1 16,5 T30,5 T44,5 M2,12 Q9,8 16,12 T30,12 T44,12 M2,19 Q9,15 16,19 T30,19 T44,19"
+                fill="none" stroke="rgba(142,96,34,0.58)" stroke-width="1.1" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <div class="env-recipient-box">
+        <div class="env-recipient-tag">SPECIAL WINTER DELIVERY</div>
+        <div class="env-recipient-line">致 <span id="gate-to-name">我最爱的你</span></div>
+      </div>
+
+      <!-- 信封顶部双面 3D 翻折封舌（正面棉麻特种纸 / 背面绯红织金丝绸内衬） -->
+      <div class="env-flap" id="envelope-flap" aria-hidden="true">
+        <canvas id="env-flap-canvas" class="env-flap-canvas"></canvas>
+        <div class="env-flap-back"></div>
+      </div>
+
+      <!-- 中央逐像素法线光照 3D 宝石红烤漆火漆印 -->
+      <div class="env-wax-seal" id="btn-start-story" title="点击拆开宝石红烤漆火漆印">
+        <div class="wax-aura-ring"></div>
+        <canvas id="wax-seal-canvas" class="wax-seal-canvas" aria-hidden="true"></canvas>
+      </div>
+    </div>
+
+    <div id="prelude-caption" class="prelude-caption">一封圣诞来信，等你亲启。</div>
+    <button id="quiet-open" class="quiet-open">静音拆信</button>
+  </div>
+
+  <!-- 顶部极简抬头与控件 -->
+  <header id="top-hud" class="top-hud hidden">
+    <div class="hud-left">
+      <span class="hud-title">CHRISTMAS MAGIC · <span data-year>2026</span></span>
+      <span id="hud-mode-pill" class="hud-mode-pill">♥ 恋人挚爱版</span>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-skip" class="hud-icon-btn" title="跳过开场直接互动">跳过</button>
+      <button id="btn-pov-exit" class="hud-icon-btn highlight hidden" title="退出第一人称乘鹿视角">退出乘鹿视角</button>
+      <button id="btn-climb-exit" class="hud-icon-btn highlight hidden" title="退出登顶重播镜头">退出重播</button>
+      <button id="btn-customize" class="hud-icon-btn" title="定制文案、纪念日、刮刮卡与分享模式">✎ 定制</button>
+      <button id="btn-snapshot" class="hud-icon-btn" title="保存当前画面高清圣诞海报">存海报</button>
+      <button id="btn-audio" class="hud-icon-btn active" title="钢琴音乐开关" aria-label="音乐开关">
+        <span id="audio-icon">♪</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 叙事进度微光字幕 -->
+  <div id="story-caption" class="story-caption hidden"></div>
+
+  <!-- 玩法状态浮条（演奏模式 / 仙女棒模式激活时显示） -->
+  <div id="mode-banner" class="mode-banner hidden">
+    <span id="mode-banner-text"></span>
+    <div id="sparkler-tools" class="sparkler-tools hidden">
+      <div class="sparkler-inks" title="切换仙女棒光绘焰色">
+        <button type="button" class="ink-dot active" data-ink="gold" style="--ink:#ffd875" title="香槟金焰"></button>
+        <button type="button" class="ink-dot" data-ink="rose" style="--ink:#ff6eb0" title="星野玫粉"></button>
+        <button type="button" class="ink-dot" data-ink="cyan" style="--ink:#5ce8ff" title="极光冰青"></button>
+        <button type="button" class="ink-dot" data-ink="mint" style="--ink:#6effba" title="翡翠星芒"></button>
+      </div>
+      <button id="btn-sparkler-undo" type="button" class="banner-mini-btn">↶ 撤销</button>
+      <button id="btn-mode-action" type="button" class="banner-mini-btn">清空笔迹</button>
+    </div>
+    <button id="btn-mode-close" type="button" class="banner-mini-btn">完成留存</button>
+  </div>
+
+  <!-- 第五幕/第六幕：电影感祝福文字层 -->
+  <section id="blessing-layer" class="blessing-layer hidden">
+    <h1 class="blessing-en">Merry Christmas</h1>
+    <p id="blessing-zh" class="blessing-zh"></p>
+    <button id="read-message" hidden aria-expanded="false" aria-controls="blessing-zh">展开祝福</button>
+
+    <div class="blessing-meta">
+      <span>✦ <span data-year>2026</span> CHRISTMAS</span>
+      <span class="meta-dot">·</span>
+      <span>To <em id="blessing-to">我最爱的你</em></span>
+      <span class="meta-dot">·</span>
+      <span>From <em id="blessing-from">永远爱你的我</em></span>
+      <span>✦</span>
+    </div>
+  </section>
+
+  <!-- 探索轻提示 -->
+  <div id="explore-tip" class="explore-tip hidden">
+    轻点一件树上挂饰，让它为你亮起来。
+  </div>
+
+  <!-- 右下角双收集进度微章 -->
+  <div id="progress-stack" class="progress-stack hidden">
+    <button id="ornament-badge" class="quest-badge subtle" title="点击可闪烁指引尚未点亮的挂饰位置">
+      <span class="quest-star">🔔</span>
+      <span id="ornament-count-text">点亮挂饰 0/18</span>
+    </button>
+    <button id="quest-badge" class="quest-badge" title="探索圣诞夜彩蛋，集齐 5 项解锁终极浪漫大秀">
+      <span class="quest-star">✦</span>
+      <span id="quest-text">探索彩蛋 0/5</span>
+    </button>
+  </div>
+
+  <!-- 底部精致玻璃浮岛操作栏 -->
+  <nav id="bottom-dock" class="bottom-dock hidden" aria-label="贺卡互动">
+    <div class="theme-dots" title="切换梦幻光影色调">
+      <button class="theme-dot active" data-theme="champagne" style="--c1:#f7d58b;--c2:#9cd8ff" title="午夜香槟金"></button>
+      <button class="theme-dot" data-theme="rose" style="--c1:#ff9ec4;--c2:#ffd6a5" title="玫瑰粉金梦境"></button>
+      <button class="theme-dot" data-theme="aurora" style="--c1:#7ee8fa;--c2:#c4a8ff" title="冰雪极光蓝"></button>
+      <button class="theme-dot" data-theme="classic" style="--c1:#ff6b7a;--c2:#6ee7b7" title="经典圣诞暖金"></button>
+    </div>
+    <div class="dock-sep"></div>
+    <button id="btn-open-gift" class="dock-pill primary">🎁 开启礼盒</button>
+    <button id="btn-melody" class="dock-pill" title="跟随树上发光音符星弹奏圣诞曲">♪ 星光演奏</button>
+    <button id="btn-sparkler" class="dock-pill" title="在夜空中手绘闪烁金色花火">✧ 仙女棒</button>
+    <button id="btn-parade" class="dock-pill" title="第一人称骑乘金色麋鹿穿梭圣诞树">🦌 乘鹿环游</button>
+    <button id="btn-climb" class="dock-pill" title="第三人称环绕镜头重看麋鹿绕树登顶，登顶后烟花拼出专属文字，可反复观看">🎬 重看登顶</button>
+    <button id="btn-morph" class="dock-pill">♥ 幻化爱心</button>
+    <button id="btn-wish" class="dock-pill">★ 许愿星</button>
+    <button id="btn-replay" class="dock-pill">↺ 重看</button>
+    <button id="more-play" class="dock-pill" aria-haspopup="dialog">更多玩法</button>
+  </nav>
+  <dialog id="play-sheet" aria-labelledby="play-title"><h2 id="play-title">更多玩法</h2><div id="play-options"></div><form method="dialog"><button class="dock-pill">收起</button></form></dialog>
+
+  <!-- 3D 元素悬浮提示 -->
+  <div id="hover-tip" class="hover-tip hidden"></div>
+
+  <!-- 中心轻提示气泡 -->
+  <div id="ornament-toast" class="ornament-toast hidden"></div>
+
+  <!-- ==================== 三合一深度互动礼盒弹窗 ==================== -->
+  <div id="gift-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-label="圣诞礼盒">
+      <button class="modal-close" data-close="gift-modal" aria-label="关闭">✕</button>
+      <div class="gift-tabs" id="gift-tabs">
+        <button class="gift-tab active" data-gift="letter">📜 火漆手写信</button>
+        <button class="gift-tab" data-gift="memory">📷 拍立得画廊</button>
+        <button class="gift-tab" data-gift="fortune">🎫 刮刮卡与心愿单</button>
+      </div>
+
+      <!-- Tab 1: 仿真火漆手写信 + 专属时间印记 -->
+      <div id="gift-pane-letter" class="gift-pane">
+        <div class="letter-paper">
+          <div class="letter-seal-badge">✦</div>
+          <div class="modal-eyebrow">HANDWRITTEN WINTER LETTER</div>
+          <h2 id="letter-title" class="letter-heading">致挚爱的冬日手写信</h2>
+          <div id="letter-paragraphs" class="letter-paragraphs"></div>
+          <div id="letter-sign" class="letter-signature">—— 永远爱你的我</div>
+
+          <!-- 纪念日与圣诞倒计时印章栏 -->
+          <div class="time-stamps-bar">
+            <div id="anniv-stamp" class="time-stamp-item">
+              <span class="stamp-label" id="anniv-label">我们相伴的第</span>
+              <span class="stamp-value" id="anniv-days">700 天</span>
+            </div>
+            <div class="time-stamp-item">
+              <span class="stamp-label" id="xmas-countdown-label"><span data-year>2026</span> 圣诞星夜</span>
+              <span class="stamp-value" id="xmas-countdown-val">倒计时 31 天</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-edit-from-letter" class="ghost-btn">✎ 修改纪念日与信件</button>
+          <button class="gold-btn" data-close="gift-modal">珍藏心底</button>
+        </div>
+      </div>
+
+      <!-- Tab 2: 多张拍立得回忆画廊（4 张可翻页、换图、改注脚） -->
+      <div id="gift-pane-memory" class="gift-pane hidden">
+        <div class="polaroid-gallery-wrap">
+          <button id="btn-polaroid-prev" class="gallery-nav-btn" aria-label="上一张">‹</button>
+          <div class="polaroid-frame" id="polaroid-card">
+            <div id="polaroid-photo" class="polaroid-photo">
+              <span class="polaroid-upload-tag">点击上传照片</span>
+              <div id="polaroid-icon" class="polaroid-placeholder">❄  ✦  ♥  ✦  ❄</div>
+            </div>
+            <div id="polaroid-caption" class="polaroid-caption">First Snow</div>
+            <textarea id="polaroid-note-input" class="polaroid-note-input" rows="1" maxlength="36" title="点击直接修改这张拍立得的注脚"></textarea>
+          </div>
+          <button id="btn-polaroid-next" class="gallery-nav-btn" aria-label="下一张">›</button>
+        </div>
+        <div class="gallery-indicator">
+          <span id="polaroid-index-text">1 / 4</span> · 轻点相框可以换一张照片
+        </div>
+        <div class="modal-actions">
+          <button class="gold-btn" data-close="gift-modal">收好相册</button>
+        </div>
+      </div>
+
+      <!-- Tab 3: 真实涂抹刮刮卡兑换券 + 冬日心愿 Checklist -->
+      <div id="gift-pane-fortune" class="gift-pane hidden">
+        <div class="scratch-section">
+          <div class="scratch-header">
+            <span class="modal-eyebrow" style="margin:0">WINTER SCRATCH COUPON · 涂抹刮开惊喜</span>
+            <div class="scratch-mini-btns">
+              <button id="btn-edit-coupons" class="text-link-btn">✎ 自定义券面</button>
+              <button id="btn-next-coupon" class="text-link-btn">↻ 换一张券</button>
+            </div>
+          </div>
+          <div class="scratch-card-box">
+            <div class="scratch-prize">
+              <div class="prize-badge">✦ 专属兑换券 ✦</div>
+              <h3 id="coupon-title" class="prize-title">冬日热红酒微醺券</h3>
+              <p id="coupon-desc" class="prize-desc">凭此券可随时召唤我陪你喝一杯热红酒或热奶茶。</p>
+            </div>
+            <canvas id="scratch-canvas" class="scratch-canvas" width="380" height="126"></canvas>
+          </div>
+        </div>
+
+        <div class="checklist-section">
+          <div class="checklist-title">✦ 今年冬天想一起完成的小事 <span id="checklist-progress">0/6</span></div>
+          <ul id="winter-checklist" class="winter-checklist"></ul>
+        </div>
+
+        <div class="modal-actions">
+          <button class="gold-btn" data-close="gift-modal">开心收下</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 圣诞邮筒 · 纸飞机回信弹窗 ==================== -->
+  <div id="mailbox-modal" class="modal-backdrop hidden">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mailbox-title">
+      <button class="modal-close" data-close="mailbox-modal" aria-label="关闭">✕</button>
+      <div class="modal-eyebrow">SANTA'S STARLIGHT MAILBOX</div>
+      <h2 id="mailbox-title" class="modal-title">📮 投递一封圣诞悄悄话</h2>
+      <p class="modal-desc">写下此刻想说的话或回信，它会被折成一架 3D 金色纸飞机，从邮筒起飞盘旋升入整片星空。</p>
+      <label class="sr-only" for="input-mail">想寄往冬夜星空的话</label>
+      <textarea id="input-mail" class="glass-input" rows="3" maxlength="100" placeholder="写下想寄往冬夜星空的话…"></textarea>
+      <div id="mail-history" class="mail-history hidden"></div>
+      <div class="modal-actions">
+        <button id="btn-send-plane" class="gold-btn">折成纸飞机寄出 ✦</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 许愿星灯弹窗 ==================== -->
+  <div id="wish-modal" class="modal-backdrop hidden">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+      <button class="modal-close" data-close="wish-modal" aria-label="关闭">✕</button>
+      <div class="modal-eyebrow">STARLIGHT WISH</div>
+      <h2 id="wish-title" class="modal-title">★ 把心愿化作星灯挂在树上</h2>
+      <p class="modal-desc">写下一句圣诞愿望，它将化作一颗 3D 流光星灯飞入树冠常亮，随时可点击星灯重温。</p>
+      <label class="sr-only" for="input-wish">你的圣诞心愿</label>
+      <textarea id="input-wish" class="glass-input" rows="3" maxlength="80" placeholder="例如：愿今年冬天，和你的每一个明天都温柔明亮…"></textarea>
+      <div class="modal-actions">
+        <button id="btn-launch-wish" class="gold-btn">放飞心愿星 ✦</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 查看心愿星弹窗 -->
+  <div id="wish-view-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="text-align:center" role="dialog" aria-modal="true" aria-label="挂在树上的心愿星">
+      <button class="modal-close" data-close="wish-view-modal" aria-label="关闭">✕</button>
+      <div class="modal-eyebrow">A HANGING STAR</div>
+      <div style="font-size:34px;color:var(--gold-bright);margin:6px 0 12px;text-shadow:0 0 22px rgba(232,196,136,0.8)">✦</div>
+      <p id="wish-view-text" class="gift-body" style="font-size:16px;margin-bottom:10px"></p>
+      <div id="wish-view-time" style="font-size:12px;color:rgba(206,222,245,0.62);letter-spacing:0.12em"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 全能定制专属贺卡面板（支持恋人版/通用版一键切换 & 全量文案定制） ==================== -->
+  <div id="customize-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-wide modal-scroll" role="dialog" aria-modal="true" aria-labelledby="customize-title">
+      <button class="modal-close" type="button" data-close="customize-modal" aria-label="关闭">✕</button>
+      <div class="modal-eyebrow">PERSONALIZE &amp; SHARE</div>
+      <h2 id="customize-title" class="modal-title">定制专属星光圣诞贺卡</h2>
+      <p class="modal-desc">一键切换「恋人挚爱版」或「挚友/通用祝福版」，所有称呼、纪念日、手写信、刮刮卡与心愿单均可随时修改并实时生效。</p>
+
+      <!-- 关系模板一键切换 -->
+      <div class="mode-switch-row">
+        <button type="button" class="mode-preset-btn active" data-preset="lover">♥ 恋人挚爱模式（情书 / 纪念日 / 恋爱券 / 3D爱心）</button>
+        <button type="button" class="mode-preset-btn" data-preset="general">❄ 挚友/通用祝福模式（贺信 / 好运刮刮卡 / 3D雪花）</button>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="input-to">收件人称呼（同步信封与主画面）</label>
+          <input id="input-to" class="glass-input" type="text" maxlength="20" placeholder="例如：我最爱的你 / 小明" />
+        </div>
+        <div class="form-field">
+          <label for="input-from">你的落款（同步主画面与信末署名）</label>
+          <input id="input-from" class="glass-input" type="text" maxlength="20" placeholder="例如：永远爱你的我" />
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="input-msg">主画面圣诞祝福语</label>
+        <input id="input-msg" class="glass-input" type="text" maxlength="80" placeholder="愿这个冬天，所有美好都如约而至" />
+      </div>
+
+      <details id="extra-custom"><summary>更多定制 · 信件、音乐与纪念日</summary>
+      <!-- 纯 DOM 年/月/日选择器（兼容所有浏览器与内置 WebView，支持实时天数预览与一键清空） -->
+      <div class="form-field" id="field-anniversary">
+        <div class="field-label-row">
+          <label id="label-anniv" for="anniv-year">相恋/相识纪念日 <span id="anniv-live-preview" class="anniv-preview-tag"></span></label>
+          <button id="btn-clear-anniv" type="button" class="text-link-btn">清空纪念日（隐藏印章）</button>
+        </div>
+        <div class="anniv-ymd-row">
+          <div class="ymd-unit">
+            <input id="anniv-year" class="glass-input ymd-input" type="number" min="1950" max="2099" placeholder="2024" />
+            <span>年</span>
+          </div>
+          <div class="ymd-unit">
+            <input id="anniv-month" class="glass-input ymd-input" type="number" min="1" max="12" placeholder="12" />
+            <span>月</span>
+          </div>
+          <div class="ymd-unit">
+            <input id="anniv-day" class="glass-input ymd-input" type="number" min="1" max="31" placeholder="25" />
+            <span>日</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 自定义背景音乐设置（本地上传持久保存 / 外链直链 / 同目录 bgm.mp3 自动识别） -->
+      <div class="form-field bgm-custom-box">
+        <div class="field-label-row">
+          <label for="input-bgm-url">♪ 背景音乐 <span id="bgm-current-name" class="anniv-preview-tag">（当前：内置圣诞钢琴曲）</span></label>
+          <button id="btn-reset-bgm" type="button" class="text-link-btn">恢复内置钢琴曲</button>
+        </div>
+        <div class="bgm-action-row">
+          <button id="btn-upload-bgm" type="button" class="banner-mini-btn">♪ 选择本地音乐 (MP3/M4A/WAV)</button>
+          <input id="input-bgm-url" class="glass-input bgm-url-input" type="text" placeholder="或填入音频直链 / 同目录文件名（如 ./bgm.mp3）" />
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="input-letter-title">礼盒手写信标题</label>
+        <input id="input-letter-title" class="glass-input" type="text" maxlength="36" placeholder="致挚爱的冬日手写信" />
+      </div>
+
+      <div class="form-field">
+        <label for="input-letter-body">礼盒手写信正文（每换行一次作为独立段落）</label>
+        <textarea id="input-letter-body" class="glass-input" rows="3" placeholder="每换行一次将作为信纸上的独立段落…"></textarea>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label for="input-coupons">刮刮卡兑换券（每行一张：券名｜描述）</label>
+          <textarea id="input-coupons" class="glass-input" rows="3" placeholder="冬日热红酒微醺券｜凭此券可随时召唤我陪你喝一杯热红酒"></textarea>
+        </div>
+        <div class="form-field">
+          <label for="input-checklist">冬日心愿清单（每行一件想完成的小事）</label>
+          <textarea id="input-checklist" class="glass-input" rows="3" placeholder="一起在圣诞树下拍一张冬日合照"></textarea>
+        </div>
+      </div>
+
+      </details>
+      <div id="publish-field" class="form-field hidden">
+        <label for="publish-url">当前还在本机预览。发给外网的人时，填写已经部署好的贺卡页面地址。</label>
+        <input id="publish-url" class="glass-input" type="url" placeholder="https://你的站点/贺卡路径/" />
+        <p id="lan-hint" class="share-note"></p>
+      </div>
+      <button id="new-card" type="button" class="text-link-btn">另建一张贺卡</button>
+      <p class="share-note">分享链接会带上称呼、祝福、信件、刮刮卡、心愿单，以及已上传到贺卡站点的照片。本地音乐只留在这台浏览器里。</p>
+      <!-- 内联专属分享链接展示框（即使剪贴板受限也可直接全选复制） -->
+      <div id="share-link-panel" class="share-link-panel hidden">
+        <div class="share-link-label" id="share-link-status">✦ 专属定制分享链接已生成（已同步全部定制文案）：</div>
+        <div class="share-link-row">
+          <input id="share-link-output" class="glass-input share-url-input" type="text" readonly />
+          <button id="btn-re-copy-url" type="button" class="banner-mini-btn">复制</button>
+        </div>
+      </div>
+
+      <div class="modal-actions split-actions">
+        <button id="btn-reset-preset" type="button" class="text-link-btn">↺ 恢复当前模式默认文案</button>
+        <div class="custom-action-btns">
+          <button id="btn-preview-custom" type="button" class="ghost-btn">保存并立即预览</button>
+          <button id="btn-copy-lan" type="button" class="ghost-btn hidden">发给同一 Wi-Fi</button>
+          <button id="btn-copy-share" type="button" class="gold-btn">生成并复制分享链接</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 拍立得本地换照 & 自定义背景音乐文件输入框 -->
+  <input id="polaroid-file" type="file" accept="image/*" style="display:none" />
+  <input id="bgm-file-input" type="file" accept="audio/*" style="display:none" />
+
+  <script src="card-config.js?v=1"></script>
+  <script type="module" src="app.js?v=25"></script>
+</body>
+</html>

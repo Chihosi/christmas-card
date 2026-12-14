@@ -1,0 +1,204 @@
+{
+  "source": "repository root",
+  "file_count": 38,
+  "total_bytes": 1949135,
+  "excluded": [],
+  "registered_photos": [
+    "photos/0.jpg",
+    "photos/1.jpg",
+    "photos/2.jpg",
+    "photos/3.jpg"
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1088,
+      "sha256": "b4151938e9a9b71ab96ed9d320464cbb7a9d56c151e3675b0f415e931c30ef7a"
+    },
+    {
+      "path": "app.js",
+      "bytes": 189769,
+      "sha256": "213b0aad3ea28a80454b125aa3cf49b046f64925b9cda8231e03ec3695d067bf"
+    },
+    {
+      "path": "audio.js",
+      "bytes": 14620,
+      "sha256": "005e92025ddb09ba5f24a96e00a240c7dd239bbdbe70812ad73a8835f0eac124"
+    },
+    {
+      "path": "card-config.js",
+      "bytes": 3580,
+      "sha256": "e327d59546c3baf112888fb4bfdfc84f401a5f90fe43bbeb929a4d325d653e22"
+    },
+    {
+      "path": "editor.html",
+      "bytes": 20925,
+      "sha256": "e42965de755e32759eef79cc8c008ede6aab79d89c9f4050807a86d719b01b8a"
+    },
+    {
+      "path": "envelope-material.js",
+      "bytes": 21234,
+      "sha256": "fbba906fc8d37cb22fba1de67ec20506006194ca8902a2dcf4f683be18e988b9"
+    },
+    {
+      "path": "index.html",
+      "bytes": 25498,
+      "sha256": "4c78a9d0cdba76e90f34f49a5687a996996690b05e8c4e0e62ab1ba569c0560c"
+    },
+    {
+      "path": "island.js",
+      "bytes": 42485,
+      "sha256": "01a072297efff2bf871c176699908ada8ff20f4b776828b1362d1d31b6654180"
+    },
+    {
+      "path": "materials.js",
+      "bytes": 19564,
+      "sha256": "943b3a8c3ab30f824cdf0c028f93b1588d98d725bb821fe365b0d0e02b7c5f64"
+    },
+    {
+      "path": "ornaments.js",
+      "bytes": 17743,
+      "sha256": "f2cd6c19414cd781001091ecdb79d8f2b1cdf28a4b5f2733328ff81d844dafc8"
+    },
+    {
+      "path": "parade-fireworks.js",
+      "bytes": 33293,
+      "sha256": "4f6283b643fb0e59aa04f8db4a9430465550ad3081e2a10196b5a90de3980043"
+    },
+    {
+      "path": "photos/0.jpg",
+      "bytes": 31568,
+      "sha256": "75ba32b7685bb0e3703ae43f80da420cd49fa483b79af88f4b3ed8ba72e2ec5d"
+    },
+    {
+      "path": "photos/1.jpg",
+      "bytes": 15964,
+      "sha256": "ddb4e9579c7a6ac944ae89d6f7358ce5e4faab85be2740e6087975398cfa6f1d"
+    },
+    {
+      "path": "photos/2.jpg",
+      "bytes": 17547,
+      "sha256": "ed7c05779861bd72f0490d596a59d9dd186f3f809f8e9010ef9e411f2b729e29"
+    },
+    {
+      "path": "photos/3.jpg",
+      "bytes": 25570,
+      "sha256": "35ff71493c0fd2752e4cfb3a7c3511e25a190c759db8397ed01042d00f8e79d9"
+    },
+    {
+      "path": "presets.js",
+      "bytes": 10037,
+      "sha256": "b652a05a8516e12948037082b7b7a9e316dc7b6fb3b29e0ce4db9a957db79d57"
+    },
+    {
+      "path": "reindeer.js",
+      "bytes": 14308,
+      "sha256": "74b5177f36afd56545f33fa24a0061254c20d70c4c31d8ed976ef97e4c2f18a1"
+    },
+    {
+      "path": "serve.ps1",
+      "bytes": 8360,
+      "sha256": "7b2a50502a196a6c1985a40950187874a8999b79545886a27ffd76993df15f1b"
+    },
+    {
+      "path": "serve.py",
+      "bytes": 3986,
+      "sha256": "1582af8aab6672a82f8598027abb71b86a1eec139c17bf9fba216d8de92c1a20"
+    },
+    {
+      "path": "start.bat",
+      "bytes": 483,
+      "sha256": "840b2d2d6f3d23fe3c4d75e67cd9f2c0fbb642fb34f74206e04dbbbd0a5dff80"
+    },
+    {
+      "path": "stop-server.ps1",
+      "bytes": 868,
+      "sha256": "ea7b087583460bcd53382b4d6416337973fd75962ac1865a31031c84537666ed"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 47399,
+      "sha256": "124c009caf357bc88d0be1f7c0763fbcb002011b1a3997dd6c82c185bb52147c"
+    },
+    {
+      "path": "vendor/LICENSE",
+      "bytes": 1617,
+      "sha256": "9b0aeb3e7c2a78754fd50e8ead3a79ceeda696fe493d3f4e1a8cba7d0cb10c9e"
+    },
+    {
+      "path": "vendor/addons/controls/OrbitControls.js",
+      "bytes": 32134,
+      "sha256": "80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e"
+    },
+    {
+      "path": "vendor/addons/postprocessing/EffectComposer.js",
+      "bytes": 4651,
+      "sha256": "d234e578618fa816955ebdc059c049c577e203e650e33cf22bde3f232c29e669"
+    },
+    {
+      "path": "vendor/addons/postprocessing/MaskPass.js",
+      "bytes": 2231,
+      "sha256": "328cf7db0da5d9be83ffe39d54b01d5ac1fddf108cc98182ddbb056f5c8b537f"
+    },
+    {
+      "path": "vendor/addons/postprocessing/OutputPass.js",
+      "bytes": 2524,
+      "sha256": "32f879d2179087676631c799857a885586b3cdd13b9731bd3b13f06428bd58b7"
+    },
+    {
+      "path": "vendor/addons/postprocessing/Pass.js",
+      "bytes": 1706,
+      "sha256": "b3c6128340eaa37e40a6a2f1b738e894c855239417d50959759b34a2b5e89f92"
+    },
+    {
+      "path": "vendor/addons/postprocessing/RenderPass.js",
+      "bytes": 1941,
+      "sha256": "6c9b8a539ea16e898f65e4760f14937ef9ea94043bd9842c141e0301f41903e8"
+    },
+    {
+      "path": "vendor/addons/postprocessing/ShaderPass.js",
+      "bytes": 1576,
+      "sha256": "3b28a1ee27e0eb96c0eab137a1f442ccf127a926904eced2d51e125ec44af781"
+    },
+    {
+      "path": "vendor/addons/postprocessing/UnrealBloomPass.js",
+      "bytes": 12410,
+      "sha256": "3bd23a1097af75c7002d0ffc21a6c14f45c4dd701dbaf737030dfc61fb7c64d9"
+    },
+    {
+      "path": "vendor/addons/shaders/CopyShader.js",
+      "bytes": 571,
+      "sha256": "4e3346db194db56a596cd074e9bdb39fb5eb52040c333e0d29dc4eb1324d3b1d"
+    },
+    {
+      "path": "vendor/addons/shaders/LuminosityHighPassShader.js",
+      "bytes": 1147,
+      "sha256": "9f4866f9abb2d96fd83eec46ba4bf2165b22155a7a37ff425c0f60eba18007cb"
+    },
+    {
+      "path": "vendor/addons/shaders/OutputShader.js",
+      "bytes": 1490,
+      "sha256": "4944cecd49c0d4d1520a4d927bde8a590fd43f041ee913252b9451855a01d0f0"
+    },
+    {
+      "path": "vendor/three.module.js",
+      "bytes": 1314681,
+      "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+    },
+    {
+      "path": "使用说明.md",
+      "bytes": 3981,
+      "sha256": "956cdb98e9e8ef05aac40c6990a00dd7b0b58ed2d83ab94377707b13f25a5367"
+    },
+    {
+      "path": "停止服务.bat",
+      "bytes": 101,
+      "sha256": "00a5d8a1dc1e7ebb517ab7551ed8ee8caa7cd733877f3e759c9764e01e614aeb"
+    },
+    {
+      "path": "编辑贺卡.bat",
+      "bytes": 485,
+      "sha256": "4fd3016306a132e17e7dd3549f4011ef9ee5ae0b76468caf306be7884f95fb65"
+    }
+  ]
+}

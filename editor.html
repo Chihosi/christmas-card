@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>星光圣诞贺卡 · 内容编辑台</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --line: #e2e6ed;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --accent: #2f5d8c;
+    --accent-soft: #eaf1f9;
+    --ok: #1d6f56;
+    --ok-soft: #e8f5ef;
+    --warn: #a04a12;
+    --warn-soft: #fdf1e6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 18px 60px;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.65 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
+  h2 { font-size: 15px; font-weight: 600; margin: 0 0 14px; }
+  .lead { color: var(--muted); margin: 0 0 20px; }
+  .steps {
+    display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 22px;
+    padding: 12px 16px; background: var(--accent-soft); border: 1px solid #d5e3f2;
+    border-radius: 10px; font-size: 13px; color: #244a70;
+  }
+  .steps b { font-weight: 600; }
+  section {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px 22px; margin: 0 0 16px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  input[type="text"], input[type="date"], input[type="url"], textarea, select {
+    width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px;
+    background: #fff; color: var(--text); font: inherit; font-size: 14px;
+  }
+  textarea { resize: vertical; min-height: 88px; line-height: 1.6; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid #b9d3ee; border-color: #7ba7d4; }
+  .hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+  .radio-row { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0 10px; }
+  .radio-row label { display: flex; align-items: center; gap: 6px; color: var(--text); margin: 0; font-size: 14px; cursor: pointer; }
+  .radio-row input { margin: 0; }
+  .polaroid {
+    border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: #fbfcfe;
+  }
+  .polaroid h3 { font-size: 13px; font-weight: 600; margin: 0 0 10px; color: var(--accent); }
+  .thumb {
+    height: 92px; border-radius: 8px; margin: 0 0 10px; background: #e8edf5;
+    background-size: cover; background-position: center; display: flex;
+    align-items: center; justify-content: center; color: #8a97a8; font-size: 12px;
+    border: 1px dashed #c9d3e0;
+  }
+  .file-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+  .file-line input[type="file"] { display: none; }
+  .btn {
+    display: inline-block; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line);
+    background: #fff; color: var(--text); font: inherit; font-size: 13px; cursor: pointer;
+  }
+  .btn:hover { border-color: #9db9d8; background: #f7fbff; }
+  .btn-sm { padding: 6px 10px; font-size: 12px; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-size: 14px; padding: 11px 20px; }
+  .btn-primary:hover { background: #244c76; border-color: #244c76; }
+  .btn-ghost { background: transparent; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .status {
+    margin: 14px 0 0; padding: 12px 14px; border-radius: 8px; font-size: 13px;
+    background: var(--ok-soft); color: var(--ok); border: 1px solid #c9e6d8; display: none;
+  }
+  .status.warn { background: var(--warn-soft); color: var(--warn); border-color: #f0d5bb; }
+  .status.show { display: block; white-space: pre-line; }
+  .footer-note { font-size: 12px; color: var(--muted); line-height: 1.8; margin: 0; }
+  code { background: #eef1f5; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  @media (max-width: 720px) { .grid, .grid-3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>星光圣诞贺卡 · 内容编辑台</h1>
+  <p class="lead">所有文字、音乐与照片都保存在贺卡文件夹内。填好内容后一键写回文件夹，再打包发给对方即可。</p>
+
+  <div class="steps">
+    <span><b>1</b> 在下面填写内容并选择素材</span>
+    <span><b>2</b> 点「保存到贺卡文件夹」，选择解压后的贺卡文件夹</span>
+    <span><b>3</b> 打开贺卡预览，确认无误后压缩整个文件夹发送</span>
+  </div>
+
+  <section>
+    <h2>基本信息</h2>
+    <div class="grid">
+      <div>
+        <label for="f-mode">贺卡模式</label>
+        <select id="f-mode">
+          <option value="lover">恋人挚爱版（情书 / 纪念日 / 3D 爱心）</option>
+          <option value="general">挚友 / 通用祝福版（贺信 / 好运刮刮卡 / 3D 雪花）</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-anniv">相恋 / 相识纪念日（留空则隐藏印章）</label>
+        <input id="f-anniv" type="date" />
+      </div>
+      <div>
+        <label for="f-to">收件人称呼</label>
+        <input id="f-to" type="text" maxlength="20" />
+      </div>
+      <div>
+        <label for="f-from">你的落款</label>
+        <input id="f-from" type="text" maxlength="20" />
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <label for="f-msg">主画面圣诞祝福语</label>
+      <input id="f-msg" type="text" maxlength="80" />
+    </div>
+  </section>
+
+  <section>
+    <h2>登顶烟花文字</h2>
+    <div>
+      <label for="f-finale-text">麋鹿绕树登顶后，由一连串烟花依次拼出的文字</label>
+      <input id="f-finale-text" type="text" maxlength="12" placeholder="例如：圣诞快乐 / MERRY CHRISTMAS / 我爱你" />
+    </div>
+    <p class="hint">建议 2~8 个字或字母，支持中文、英文与符号；每个字由一朵烟花单独升空炸开，依次在夜空拼出整段话。留空则显示「圣诞快乐」。点击贺卡底部「🎬 重看登顶」可反复观看。</p>
+  </section>
+
+  <section>
+    <h2>背景音乐</h2>
+    <p class="hint" id="bgm-current" style="margin-top:0;margin-bottom:10px"></p>
+    <div class="radio-row">
+      <label><input type="radio" name="bgm-choice" value="keep" checked /> 保留当前包内音乐</label>
+      <label><input type="radio" name="bgm-choice" value="replace" /> 换成我选的本地文件</label>
+      <label><input type="radio" name="bgm-choice" value="builtin" /> 不用音乐，用内置钢琴曲</label>
+    </div>
+    <div class="file-line">
+      <button type="button" class="btn btn-sm" id="bgm-pick">选择音乐文件（MP3 / M4A / WAV）</button>
+      <span class="hint" id="bgm-picked" style="margin:0">未选择新文件</span>
+      <input type="file" id="bgm-file" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.flac" />
+    </div>
+    <p class="hint">音乐文件会写入贺卡文件夹根目录，文件名形如 <code>bgm.mp3</code>；配置项 <code>bgm</code> 会自动指向它。</p>
+  </section>
+
+  <section>
+    <h2>礼盒手写信</h2>
+    <div style="margin-bottom:14px">
+      <label for="f-letter-title">信件标题</label>
+      <input id="f-letter-title" type="text" maxlength="36" />
+    </div>
+    <div>
+      <label for="f-letter-body">信件正文（每换一行 = 信纸上的一个段落）</label>
+      <textarea id="f-letter-body" rows="6"></textarea>
+    </div>
+  </section>
+
+  <section>
+    <h2>刮刮卡 · 心愿清单 · 悄悄话</h2>
+    <div class="grid-3">
+      <div>
+        <label for="f-coupons">兑换券（每行一张：<code>券名｜说明</code>）</label>
+        <textarea id="f-coupons" rows="8"></textarea>
+      </div>
+      <div>
+        <label for="f-checklist">心愿清单（每行一件）</label>
+        <textarea id="f-checklist" rows="8"></textarea>
+      </div>
+      <div>
+        <label for="f-whispers">挂饰悄悄话（每行一句）</label>
+        <textarea id="f-whispers" rows="8"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>拍立得相册（4 张）</h2>
+    <p class="hint" style="margin-top:0;margin-bottom:14px">照片会自动压缩为长边 960px 的 JPG，写入 <code>photos/0.jpg</code> ~ <code>photos/3.jpg</code>。不上传则保留原设置或使用渐变占位图。</p>
+    <div class="grid" id="polaroid-grid"></div>
+  </section>
+
+  <section>
+    <h2>保存到贺卡文件夹</h2>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btn-save">保存到贺卡文件夹</button>
+      <button type="button" class="btn" id="btn-download">只下载 card-config.js</button>
+      <button type="button" class="btn btn-ghost" id="btn-preview">打开贺卡预览</button>
+    </div>
+    <div class="status" id="status"></div>
+    <p class="footer-note" style="margin-top:16px">
+      说明：「保存到贺卡文件夹」需要 Edge 或 Chrome，并通过本包的启动脚本打开此页面（地址形如 <code>http://127.0.0.1:8766/editor.html</code>）。
+      浏览器会让你选择文件夹，请选择<strong>解压后含有 index.html 的那一个</strong>。若浏览器不支持，请点「只下载 card-config.js」，
+      把下载的文件覆盖到贺卡文件夹，并手工把照片放进 <code>photos/</code>、音乐放进根目录。
+    </p>
+  </section>
+</div>
+
+<script src="card-config.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+
+  var current = (window.CHRISTMAS_CARD_CONFIG && typeof window.CHRISTMAS_CARD_CONFIG === 'object')
+    ? window.CHRISTMAS_CARD_CONFIG : {};
+  var photoFiles = [null, null, null, null];
+  var clearedPhotos = [false, false, false, false];
+  var bgmFile = null;
+  var statusEl = document.getElementById('status');
+
+  function $(id) { return document.getElementById(id); }
+  function lines(text) {
+    return String(text || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function joinLines(arr) { return (arr || []).join('\n'); }
+  function parseCoupon(line) {
+    var m = String(line).match(/^(.*?)[｜|](.*)$/);
+    if (!m) return { title: String(line).trim(), desc: '凭此截图即可随时兑换这份冬日心意。' };
+    return { title: (m[1] || '').trim() || '专属圣诞兑换券', desc: (m[2] || '').trim() || '凭此截图即可随时兑换这份冬日心意。' };
+  }
+  function show(message, warn) {
+    statusEl.textContent = message;
+    statusEl.className = 'status show' + (warn ? ' warn' : '');
+  }
+
+  function fillForm() {
+    $('f-mode').value = current.mode === 'general' ? 'general' : 'lover';
+    $('f-to').value = current.to || '';
+    $('f-from').value = current.from || '';
+    $('f-msg').value = current.msg || '';
+    $('f-finale-text').value = current.finaleText || '';
+    $('f-anniv').value = /^\d{4}-\d{2}-\d{2}$/.test(current.anniversary || '') ? current.anniversary : '';
+    $('f-letter-title').value = current.letterTitle || '';
+    $('f-letter-body').value = joinLines(current.letterParagraphs);
+    $('f-coupons').value = (current.coupons || []).map(function (c) {
+      return (c.title || '') + '｜' + (c.desc || '');
+    }).join('\n');
+    $('f-checklist').value = joinLines(current.checklist);
+    $('f-whispers').value = joinLines(current.whispers);
+    $('bgm-current').textContent = current.bgm
+      ? '当前包内音乐：' + current.bgm
+      : '当前：内置圣诞钢琴曲（包内未指定音乐文件）';
+  }
+
+  function buildPolaroidCards() {
+    var grid = $('polaroid-grid');
+    grid.innerHTML = '';
+    for (var i = 0; i < 4; i++) {
+      (function (index) {
+        var item = (current.polaroids || [])[index] || {};
+        var box = document.createElement('div');
+        box.className = 'polaroid';
+        box.innerHTML =
+          '<h3>第 ' + (index + 1) + ' 张拍立得</h3>' +
+          '<div class="thumb" id="thumb-' + index + '">未选择照片</div>' +
+          '<div class="file-line">' +
+          '  <button type="button" class="btn btn-sm" id="pick-' + index + '">选择照片</button>' +
+          '  <button type="button" class="btn btn-sm" id="clear-' + index + '">移除照片</button>' +
+          '  <input type="file" id="file-' + index + '" accept="image/*" />' +
+          '</div>' +
+          '<div style="margin-bottom:10px">' +
+          '  <label for="cap-' + index + '">照片标题</label>' +
+          '  <input id="cap-' + index + '" type="text" maxlength="60" />' +
+          '</div>' +
+          '<div>' +
+          '  <label for="note-' + index + '">照片注脚</label>' +
+          '  <input id="note-' + index + '" type="text" maxlength="36" />' +
+          '</div>';
+        grid.appendChild(box);
+
+        $('cap-' + index).value = item.caption || '';
+        $('note-' + index).value = item.note || '';
+        if (item.photo) {
+          var thumb = $('thumb-' + index);
+          thumb.style.backgroundImage = 'url("' + item.photo + '")';
+          thumb.textContent = '';
+        }
+
+        $('pick-' + index).addEventListener('click', function () { $('file-' + index).click(); });
+        $('file-' + index).addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          photoFiles[index] = file;
+          clearedPhotos[index] = false;
+          var thumb = $('thumb-' + index);
+          thumb.style.backgroundImage = 'url("' + URL.createObjectURL(file) + '")';
+          thumb.textContent = '';
+          e.target.value = '';
+        });
+        $('clear-' + index).addEventListener('click', function () {
+          photoFiles[index] = null;
+          clearedPhotos[index] = true;
+          var thumb = $('thumb-' + index);
+          thumb.style.backgroundImage = '';
+          thumb.textContent = '已移除，使用占位图';
+        });
+      })(i);
+    }
+  }
+
+  function bgmChoice() {
+    var picked = document.querySelector('input[name="bgm-choice"]:checked');
+    return picked ? picked.value : 'keep';
+  }
+
+  function buildConfig() {
+    var cfg = JSON.parse(JSON.stringify(current));
+    cfg.mode = $('f-mode').value === 'general' ? 'general' : 'lover';
+    cfg.to = $('f-to').value.trim();
+    cfg.from = $('f-from').value.trim();
+    cfg.msg = $('f-msg').value.trim();
+    cfg.finaleText = $('f-finale-text').value.trim();
+    cfg.anniversary = $('f-anniv').value || '';
+    cfg.letterTitle = $('f-letter-title').value.trim();
+    cfg.letterParagraphs = lines($('f-letter-body').value);
+    cfg.coupons = lines($('f-coupons').value).map(parseCoupon);
+    cfg.checklist = lines($('f-checklist').value);
+    cfg.whispers = lines($('f-whispers').value);
+
+    var choice = bgmChoice();
+    if (choice === 'builtin') {
+      cfg.bgm = '';
+    } else if (choice === 'replace' && bgmFile) {
+      var ext = (bgmFile.name.split('.').pop() || 'mp3').toLowerCase();
+      if (!/^(mp3|m4a|wav|aac|ogg|flac)$/.test(ext)) ext = 'mp3';
+      cfg.bgm = './bgm.' + ext;
+    } else {
+      cfg.bgm = current.bgm || './bgm.mp3';
+    }
+
+    cfg.polaroids = [];
+    for (var i = 0; i < 4; i++) {
+      var old = (current.polaroids || [])[i] || {};
+      var photo = old.photo || '';
+      if (photoFiles[i]) photo = 'photos/' + i + '.jpg';
+      if (clearedPhotos[i]) photo = '';
+      cfg.polaroids.push({
+        caption: $('cap-' + i).value.trim(),
+        note: $('note-' + i).value.trim(),
+        photo: photo
+      });
+    }
+    return cfg;
+  }
+
+  var CONFIG_HEADER = [
+    '/* 星光圣诞贺卡 · 唯一需要编辑的配置文件',
+    ' * 由内容编辑台生成；修改后保存、刷新贺卡页面即可生效。',
+    ' *',
+    ' * 字段：mode(lover/general) / to / from / msg /',
+    ' *       finaleText(麋鹿登顶后由烟花依次拼出的文字，建议 2~8 字) /',
+    ' *       anniversary(YYYY-MM-DD，留空隐藏印章) /',
+    ' *       bgm(相对路径，留空用内置钢琴曲) /',
+    ' *       letterTitle / letterParagraphs / coupons / checklist / whispers /',
+    ' *       polaroids[4] 的 caption、note、photo(photos/0.jpg ~ photos/3.jpg)',
+    ' *',
+    ' * 素材：音乐放本目录，照片放 photos/；不要直接双击 index.html，请用 start.bat。',
+    ' */',
+    ''
+  ].join('\n');
+
+  function configText(cfg) {
+    return CONFIG_HEADER + 'window.CHRISTMAS_CARD_CONFIG = ' + JSON.stringify(cfg, null, 2) + ';\n';
+  }
+
+  async function compressPhoto(file) {
+    var bitmap = await createImageBitmap(file);
+    var maxEdge = 960;
+    var scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
+    var canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    if (bitmap.close) bitmap.close();
+    return await new Promise(function (resolve, reject) {
+      canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('compress failed')); }, 'image/jpeg', 0.82);
+    });
+  }
+
+  async function writeFile(dir, name, data) {
+    var handle = await dir.getFileHandle(name, { create: true });
+    var writable = await handle.createWritable();
+    await writable.write(data);
+    await writable.close();
+  }
+
+  async function saveToFolder() {
+    if (!window.showDirectoryPicker) {
+      show('当前浏览器不支持直接写入文件夹。请改用 Edge 或 Chrome，并通过「编辑贺卡.bat」打开本页；\n'
+        + '也可以点「只下载 card-config.js」，再手工替换文件与素材。', true);
+      return;
+    }
+    var dir;
+    try {
+      dir = await window.showDirectoryPicker({ mode: 'readwrite' });
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+      show('没有取得文件夹权限，请重试。', true);
+      return;
+    }
+    try {
+      await dir.getFileHandle('index.html');
+    } catch (e) {
+      show('所选文件夹里没有 index.html。请重新选择「解压后的贺卡文件夹」（与 index.html 同级）。', true);
+      return;
+    }
+
+    var cfg = buildConfig();
+    var notes = [];
+    try {
+      await writeFile(dir, 'card-config.js', configText(cfg));
+
+      var photosDir = await dir.getDirectoryHandle('photos', { create: true });
+      for (var i = 0; i < 4; i++) {
+        if (!photoFiles[i]) continue;
+        try {
+          var blob = await compressPhoto(photoFiles[i]);
+          await writeFile(photosDir, i + '.jpg', blob);
+          notes.push('photos/' + i + '.jpg');
+        } catch (err) {
+          show('第 ' + (i + 1) + ' 张照片压缩失败，已跳过；请换一张 JPG/PNG 图片重试。', true);
+          return;
+        }
+      }
+
+      if (bgmChoice() === 'replace' && bgmFile) {
+        var ext = (bgmFile.name.split('.').pop() || 'mp3').toLowerCase();
+        if (!/^(mp3|m4a|wav|aac|ogg|flac)$/.test(ext)) ext = 'mp3';
+        await writeFile(dir, 'bgm.' + ext, bgmFile);
+        notes.push('bgm.' + ext);
+      }
+
+      var message = '已写入贺卡文件夹：card-config.js' + (notes.length ? '、' + notes.join('、') : '') + '。\n'
+        + '现在点「打开贺卡预览」，或刷新已打开的贺卡页面即可看到新内容。';
+      show(message, false);
+    } catch (err) {
+      show('写入失败：' + (err && err.message ? err.message : err), true);
+    }
+  }
+
+  function downloadConfig() {
+    var cfg = buildConfig();
+    var blob = new Blob([configText(cfg)], { type: 'text/javascript;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'card-config.js';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    show('已下载 card-config.js。请把它覆盖到贺卡文件夹；照片与音乐需按配置里的路径手工放入 '
+      + 'photos/ 与文件夹根目录（例如 photos/0.jpg、bgm.mp3）。', false);
+  }
+
+  $('bgm-pick').addEventListener('click', function () { $('bgm-file').click(); });
+  $('bgm-file').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    bgmFile = file;
+    $('bgm-picked').textContent = '已选择：' + file.name;
+    var radio = document.querySelector('input[name="bgm-choice"][value="replace"]');
+    if (radio) radio.checked = true;
+    e.target.value = '';
+  });
+  $('btn-save').addEventListener('click', saveToFolder);
+  $('btn-download').addEventListener('click', downloadConfig);
+  $('btn-preview').addEventListener('click', function () { window.open('./index.html', '_blank'); });
+
+  fillForm();
+  buildPolaroidCards();
+})();
+</script>
+</body>
+</html>
