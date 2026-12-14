@@ -1,5 +1,7 @@
 # 星光圣诞贺卡 · The Christmas Wish
 
+**简体中文** · [English](README.en.md)
+
 > 一张会动的 3D 圣诞贺卡：拆开信封 → 麋鹿踏着烟花绕树登顶 → 烟花在夜空拼出你想说的话 → 拆开礼盒，读手写信、翻拍立得、刮兑换券、勾心愿清单。
 
 纯静态、零构建依赖。克隆下来改一个配置文件，就是一张只属于你们的贺卡。
@@ -157,6 +159,7 @@ python tools/build.py
 │   └── make-placeholders.py 生成占位照片
 ├── serve.py / serve.ps1 / stop-server.ps1   本地服务
 ├── start.bat / 编辑贺卡.bat / 停止服务.bat   Windows 双击入口
+├── README.md / README.en.md 中英文说明（本文件 / English）
 ├── LICENSE                 MIT
 └── .gitignore
 ```
